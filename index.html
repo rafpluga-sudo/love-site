@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для Катёны ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e0, #ffeaf4);
+    text-align:center;
+    color:#444;
+    overflow-x:hidden;
+}
+section { padding:60px 20px; }
+h1,h2 { margin-bottom:20px; }
+button {
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    background:#ff7aa2;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover {
+    background:#ff4f87;
+    transform:scale(1.1);
+}
+.hidden { display:none; }
+#timer {
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#ff7aa2;
+    color:white;
+    padding:10px;
+    font-weight:bold;
+    z-index:1000;
+}
+.gallery img {
+    width:200px;
+    margin:10px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    transition:0.3s;
+}
+.gallery img:hover { transform:scale(1.05); }
+.card {
+    display:inline-block;
+    width:80px;
+    height:80px;
+    background:#ff9dbb;
+    margin:5px;
+    line-height:80px;
+    font-size:24px;
+    cursor:pointer;
+    border-radius:10px;
+}
+#passwordScreen {
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#ffeaf4;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+input { padding:10px; border-radius:10px; border:1px solid #ccc; margin-top:10px; }
+</style>
+</head>
+
+<body>
+
+<div id="passwordScreen">
+    <h2>Только для Катёны 💌</h2>
+    <p>Введи пароль</p>
+    <input type="password" id="passwordInput">
+    <button onclick="checkPassword()">Войти</button>
+</div>
+
+<div id="timer"></div>
+
+<section>
+<h1>Катён… ❤️</h1>
+<p>Я сделал для тебя маленький сюрприз.</p>
+</section>
+
+<section>
+<h2>Почему я тебя люблю?</h2>
+<button onclick="toggleText(1)">Твоя улыбка</button>
+<div id="text1" class="hidden">Когда ты улыбаешься — мир становится светлее.</div>
+<button onclick="toggleText(2)">Твоё тепло</button>
+<div id="text2" class="hidden">С тобой спокойно и по-настоящему уютно.</div>
+<button onclick="toggleText(3)">Ты — это ты</button>
+<div id="text3" class="hidden">Я люблю в тебе всё. Даже те мелочи, которые замечаю только я.</div>
+</section>
+
+<section>
+<h2>Мини-игра перед сюрпризом 💕</h2>
+<div id="game"></div>
+</section>
+
+<section>
+<h2>Наши моменты 📸</h2>
+<div class="gallery">
+<img src="https://i.imgur.com/xsJhodj.jpeg">
+<img src="https://i.imgur.com/ncb0usU.jpeg">
+<img src="https://i.imgur.com/WGbcNmN.png">
+<img src="https://i.imgur.com/qghOk3T.png">
+<img src="https://i.imgur.com/APyASDW.jpeg">
+<img src="https://i.imgur.com/uEGDkpG.png">
+<img src="https://i.imgur.com/Ye73pjy.jpeg">
+<img src="https://i.imgur.com/yoqBvba.jpeg">
+</div>
+</section>
+
+<section>
+<h2>И самое главное…</h2>
+<p>
+Катён…<br><br>
+Если честно, я долго думал, как сказать тебе всё это.<br>
+И понял, что обычных слов правда мало.<br><br>
+Ты стала для меня чем-то намного большим, чем просто человек рядом.<br>
+С тобой приятно. С тобой тепло. С тобой по-настоящему спокойно.<br><br>
+Я люблю, как ты смеёшься.<br>
+Люблю твой взгляд.<br>
+Люблю даже те мелочи, которые, возможно, замечаю только я.<br><br>
+Спасибо тебе за то, что ты есть в моей жизни.<br>
+За моменты. За эмоции. За нас.<br><br>
+И если вдруг ты начнёшь в чём-то сомневаться или переживать,<br>
+просто помни — есть Тимоша,<br>
+который всегда рядом и готов поддержать.<br><br>
+<b>Я люблю тебя ❤️</b>
+</p>
+</section>
+
+<audio id="bgMusic" loop>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPassword(){
+    if(document.getElementById("passwordInput").value === "1302"){
+        document.getElementById("passwordScreen").style.display="none";
+        document.getElementById("bgMusic").play();
+    } else { alert("Неправильный пароль 💔"); }
+}
+function toggleText(num){
+    let el=document.getElementById("text"+num);
+    el.style.display=el.style.display==="block"?"none":"block";
+}
+
+const startDate = new Date("2025-02-13T00:00:00");
+function updateTimer(){
+    const now = new Date();
+    const diff = now - startDate;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const minutes = Math.floor((diff / (1000*60)) % 60);
+    document.getElementById("timer").innerHTML =
+    "Вместе уже: " + days + " дней " + hours + " часов " + minutes + " минут ❤️";
+}
+setInterval(updateTimer,1000);
+
+const emojis=["❤️","🌸","💕","💋","❤️","🌸","💕","💋"];
+emojis.sort(()=>0.5-Math.random());
+let first=null;
+const game=document.getElementById("game");
+emojis.forEach(e=>{
+    let div=document.createElement("div");
+    div.className="card";
+    div.dataset.value=e;
+    div.innerHTML="?";
+    div.onclick=function(){
+        if(div.innerHTML!=="?") return;
+        div.innerHTML=e;
+        if(!first){ first=div; } else {
+            if(first.dataset.value!==div.dataset.value){
+                setTimeout(()=>{ first.innerHTML="?"; div.innerHTML="?"; },500);
+            }
+            first=null;
+        }
+    }
+    game.appendChild(div);
+});
+</script>
+
+</body>
+</html>
